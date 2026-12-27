@@ -2,6 +2,8 @@
 
 Soldered TD4 4-bit CPU. The ESP32 replaces the program ROM, drives clock and reset, and serves the page.
 
+Live board: https://chater.singularis.work/td4/
+
 Kit: https://github.com/wuxx/TD4-4BIT-CPU
 
 ## Files
