@@ -2,6 +2,7 @@
 #include <WebServer.h>
 #include <ESPmDNS.h>
 #include "board_jpg.h"
+#include "photos_jpg.h"
 #include "page_gz.h"
 
 // Home SSID. ESP32 uses 2.4 GHz.
@@ -674,6 +675,16 @@ void handleBoard() {
   server.send_P(200, "image/jpeg", (PGM_P)BOARD_JPG, BOARD_JPG_LEN);
 }
 
+void sendPhoto(PGM_P data, uint32_t len) {
+  server.sendHeader("Cache-Control", "max-age=86400");
+  server.send_P(200, "image/jpeg", data, len);
+}
+
+void handleFront() { sendPhoto((PGM_P)FRONT_JPG, FRONT_JPG_LEN); }
+void handleTop() { sendPhoto((PGM_P)TOP_JPG, TOP_JPG_LEN); }
+void handleWires() { sendPhoto((PGM_P)WIRES_JPG, WIRES_JPG_LEN); }
+void handleBack() { sendPhoto((PGM_P)BACK_JPG, BACK_JPG_LEN); }
+
 void handleApiDocs() {
   cors();
   server.send_P(200, "text/plain; charset=utf-8", API_DOCS);
@@ -954,6 +965,10 @@ void setup() {
   server.on("/", HTTP_GET, handlePage);
   server.on("/about", HTTP_GET, handleAbout);
   server.on("/board.jpg", HTTP_GET, handleBoard);
+  server.on("/front.jpg", HTTP_GET, handleFront);
+  server.on("/top.jpg", HTTP_GET, handleTop);
+  server.on("/wires.jpg", HTTP_GET, handleWires);
+  server.on("/back.jpg", HTTP_GET, handleBack);
   server.on("/api", HTTP_GET, handleApiDocs);
   server.on("/llms.txt", HTTP_GET, handleApiDocs);
   server.on("/health", HTTP_GET, handleHealth);

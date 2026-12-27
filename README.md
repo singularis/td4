@@ -26,6 +26,7 @@ Kit: https://github.com/wuxx/TD4-4BIT-CPU
 - `about.html` — About page.
 - `place.html` — local page for placing switches on the photo. Not served by the ESP.
 - `board.jpg`, `board_jpg.h` — board photo.
+- `front.jpg`, `top.jpg`, `wires.jpg`, `back.jpg`, `photos_jpg.h` — photos on the About page.
 - `page_gz.h` — gzip of `page.html` and `about.html`, included by the sketch.
 - `td4-positions.json` — overlay positions on the photo.
 
@@ -35,6 +36,6 @@ In `td4.ino` set `YOUR_WIFI_SSID` and `YOUR_WIFI_PASSWORD`. The ESP32 uses 2.4 G
 
 ## Build
 
-Arduino IDE, board ESP32 Dev Module. The sketch folder must contain `td4.ino`, `board_jpg.h`, and `page_gz.h`.
+Arduino IDE, board ESP32 Dev Module. The sketch folder must contain `td4.ino`, `board_jpg.h`, `photos_jpg.h`, and `page_gz.h`.
 
 After editing `page.html` or `about.html`, rebuild `page_gz.h` from those two files (gzip, then the byte arrays) and upload again.
