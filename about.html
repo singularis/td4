@@ -1,0 +1,31 @@
+<!DOCTYPE html><html><head><meta charset=utf-8>
+<meta name=viewport content='width=device-width'><title>About this TD4</title>
+<style>
+body{margin:0;background:#101311;color:#cfe3d6;font:16px/1.55 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+.wrap{max-width:760px;margin:0 auto;padding:16px}
+a{color:#7af0ff}
+h1{font-size:22px;color:#e8fff0;margin:8px 0}
+h2{font-size:17px;color:#e8fff0;margin:22px 0 6px}
+p{margin:8px 0}
+.note{color:#9fbfab;font-size:14px}
+.ph{height:180px;border:1px dashed #2e6b45;border-radius:8px;background:#0b0f0c;color:#7f9f8b;display:flex;align-items:center;justify-content:center;margin:10px 0;text-align:center;padding:12px}
+.topbar{display:flex;justify-content:space-between;align-items:center}
+a.back{display:inline-block;background:#141c17;color:#e0f7e8;border:1px solid #2e6b45;border-radius:6px;padding:6px 12px;text-decoration:none}
+</style></head><body><div class=wrap>
+<div class=topbar><b>TD4 computer</b><a class=back href="./">Back to the board</a></div>
+<h1>About this build</h1>
+<p>This is a real 4-bit computer, not a drawing of one. The board is the TD4 kit from the book. Sixteen rows of eight switches hold the program. Four lamps show the answer. A clock steps the chips, and the next row runs.</p>
+<p>I soldered the kit, then put an ESP32 next to it. The ESP takes the place of those program switches. It sets the eight wires for the row that is running, gives the clock, and can reset the CPU. The TD4 runs on 5 V and the ESP on 3.3 V, so every wire goes through a small level shifter. One USB cable goes into the TD4. The TD4 5 V pin feeds the ESP.</p>
+<p>The page talks to that ESP. You set the program on the picture of the board, press Run, and the real chips do the work. The lamps on the picture follow the lamps on the board. The scope under the picture is the wires the ESP can see: clock, reset, carry, the eight program bits, and the adder sum.</p>
+<p>The red input switches on the left are on the page only. Those four switches are not wired to the ESP yet, so flipping them here does not change the CPU. Until that is wired, a program that reads the input sees 0.</p>
+<h2>Kit</h2>
+<p>Schematic, parts and the original board files: <a href="https://github.com/wuxx/TD4-4BIT-CPU" target=_blank>github.com/wuxx/TD4-4BIT-CPU</a></p>
+<p>This build, the ESP32 sketch and the pages: <a href="https://github.com/singularis/td4" target=_blank>github.com/singularis/td4</a></p>
+<p class=note>TD4 comes from the book CPU no Tsukurikata. This page is the board I built from that kit, with the ESP32 driving it.</p>
+<h2>Pictures</h2>
+<p class=note>Photos of the finished build will go here.</p>
+<div class=ph>Board photo, front</div>
+<div class=ph>Wires and level shifters</div>
+<div class=ph>ESP32 on the TD4 power</div>
+<p><a href="./">Back to the board</a></p>
+</div></body></html>

@@ -1,0 +1,318 @@
+<!DOCTYPE html><html><head><meta charset=utf-8>
+<meta name=viewport content='width=device-width'><title>TD4 computer</title>
+<style>
+body{margin:0;background:#101311;color:#cfe3d6;font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+code,.mono,pre,canvas,.regs b{font-family:ui-monospace,Menlo,Consolas,monospace}
+.wrap{max-width:980px;margin:0 auto;padding:16px}
+.topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.stage{position:relative;width:100%;margin-top:12px;user-select:none;touch-action:none}
+.stage img{width:100%;height:auto;display:block;border-radius:6px}
+#prog{position:absolute;left:0;top:0;width:100%;height:100%}
+.dip{position:absolute;width:14.4%;height:10.4%;transform:translate(-50%,-50%)}
+.bit{position:absolute;width:10.5%;height:72%;top:54%;transform:translate(-50%,-50%);border-radius:2px;cursor:pointer;background:rgba(8,12,10,.28)}
+.bit i{display:block;width:62%;height:38%;margin:52% auto 0;background:#f4f4f4;border-radius:1px;box-shadow:0 1px 1px #000}
+.bit.on i{margin-top:8%}
+.bit.cmd.on{outline:2px solid #ffcc66;background:rgba(255,204,102,.45)}
+.bit.cmd.on i{background:#ffcc66}
+.bit.dat.on{outline:2px solid #39ff7a;background:rgba(57,255,122,.40)}
+.bit.dat.on i{background:#39ff7a}
+.ledp{position:absolute;width:2.1%;height:3.1%;transform:translate(-50%,-50%);border-radius:2px;border:1px solid #ffb0aa;background:rgba(255,59,48,.45)}
+.ledp.on{background:#ff3b30;box-shadow:0 0 10px #ff3b30;border-color:#ffb0aa}
+.inp{position:absolute;width:1.7%;height:4.4%;transform:translate(-50%,-50%);cursor:pointer;background:rgba(80,10,10,.2)}
+.inp i{display:block;width:62%;height:38%;margin:52% auto 0;background:#fff;border-radius:1px}
+.inp.on i{margin-top:8%;background:#39ff7a}
+.btnp{position:absolute;width:5.6%;height:8%;transform:translate(-50%,-50%);border-radius:50%;cursor:pointer;border:2px solid #7af0ff;color:#04140c;background:rgba(122,240,255,.55);font:700 14px ui-monospace,monospace;display:flex;align-items:center;justify-content:center}
+.btnp.on{background:#7af0ff;color:#04140c;box-shadow:0 0 10px #7af0ff}
+.swx{position:absolute;width:8.4%;height:5.4%;transform:translate(-50%,-50%);cursor:pointer;border-radius:3px;background:rgba(0,0,0,.35);border:2px solid #ffe08a;color:#ffe08a;font:700 12px ui-monospace,monospace;display:flex;align-items:center;justify-content:center}
+.swx.on{background:rgba(57,255,122,.35);border-color:#39ff7a;color:#39ff7a}
+.rowlab{position:absolute;left:50%;top:0;transform:translate(-50%,-115%);font:700 15px ui-monospace,monospace;color:#ffe08a;text-shadow:0 0 3px #000,0 0 6px #000;pointer-events:none;white-space:nowrap}
+a.about{display:inline-block;background:#141c17;color:#e0f7e8;border:1px solid #2e6b45;border-radius:6px;padding:6px 12px;text-decoration:none}
+.card{background:#0b0f0c;border:1px solid #26382c;border-radius:10px;padding:14px 18px;margin-top:16px}
+h2{font-size:16px;color:#e8fff0;margin:0 0 4px;font-weight:600}
+.note{font-size:13.5px;color:#9fbfab;margin:4px 0 0}
+.bezel{background:#070807;border:1px solid #243328;border-radius:10px;padding:12px;box-shadow:0 0 0 6px #161616,inset 0 0 30px #000}
+.top{display:flex;justify-content:space-between;font:13px ui-monospace,monospace;letter-spacing:1px;color:#7dcea0;margin:0 4px 8px}
+canvas{width:100%;height:640px;background:#03140c;border-radius:4px;display:block}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:12px}
+button,input,select{background:#141c17;color:#e0f7e8;border:1px solid #2e6b45;border-radius:6px;padding:8px 13px;font:inherit;cursor:pointer}
+button:hover{border-color:#4fbf7a}
+button.main{border-color:#39ff7a;color:#39ff7a;font-weight:600}
+button.on{background:#39ff7a;color:#04140c;border-color:#39ff7a}
+.board{display:flex;gap:30px;align-items:center;flex-wrap:wrap}
+.regs{display:flex;gap:8px;flex-wrap:wrap}
+.reg{background:#070807;border:1px solid #1e2c23;border-radius:6px;padding:4px 12px;min-width:44px}
+.reg span{display:block;font-size:11px;color:#7f9f8b;text-transform:uppercase;letter-spacing:1px}
+.reg b{font-size:18px;color:#e8fff0}
+.banner{padding:8px 14px;border-radius:6px;background:#1b1f1c;color:#9fbfab}
+.banner.pass{background:#0f5d2a;color:#e8fff0}
+.banner.fail{background:#7a1414;color:#ffe0e0}
+.banner.running{background:#5c4a0b;color:#fff3c4}
+pre{white-space:pre-wrap;background:#070807;border:1px solid #243328;padding:10px 12px;border-radius:6px;font-size:13px;margin:12px 0 0}
+details>summary{cursor:pointer;color:#7dcea0}
+table.api td{padding:3px 12px 3px 0;vertical-align:top}
+a{color:#7af0ff}
+.warn{color:#ff9a6b}
+</style></head><body><div class=wrap>
+<div class=topbar><b>TD4 computer</b><a class=about href="about">About this build</a></div>
+
+<div class=card>
+<h2>Board</h2>
+<p class=note>The switches on the picture are the program. Left switch of each block is 1, right switch is 8. A white switch is off. A yellow switch is a command bit that is on, a green switch is a number bit that is on. The four lamps follow the real board. Reset, Clock, 1 Hz / 10 Hz, and Manual / Normal are on the picture too. Reset lights up while it is pressed. Manual turns green while the clock is paused. Normal lets the ESP clock run. The real slide switches stay on manual, because the ESP drives that clock pad. The red input switches are only on this page: the ESP does not read them yet.</p>
+<div class=row>
+<label>Example <select id=ex onchange="example(this.value)"><option value=custom>Your own program</option></select></label>
+<button onclick="example('LED blink 2 + 2')">LED blink</button>
+<button onclick="clearProg()">Clear all</button>
+<button id=brun class=main onclick="post('run',rows())">Run on board</button>
+<button id=blong onclick="post('run?long=1',rows())">Run long</button>
+<button onclick="post('stop')">Stop</button>
+<span id=runmsg></span>
+<button onclick="compute()">Instant result</button>
+</div>
+<div class=stage id=stage><img src="board.jpg" alt="TD4 board" id=boardimg><div id=prog></div></div>
+<pre id=res>Pick an example or set the switches, then press Run on board.</pre>
+</div>
+
+<div class=bezel><div class=top><span>TD4 COMPUTER</span><span id=span></span><span id=hzv></span></div><canvas id=crt></canvas></div>
+
+<div class=card>
+<div class=board>
+<div>
+<div class=regs>
+<div class=reg><span>PC</span><b id=rpc>-</b></div><div class=reg><span>A</span><b id=ra>-</b></div>
+<div class=reg><span>B</span><b id=rb>-</b></div><div class=reg><span>Lamps</span><b id=rout>-</b></div>
+<div class=reg><span>Carry</span><b id=rc>-</b></div><div class=reg><span>Sum</span><b id=rsum>-</b></div>
+</div>
+<div class=regs style="margin-top:8px">
+<div class=reg><span>Instruction now</span><b id=rop>-</b></div><div class=reg><span>Switches</span><b id=rrom>-</b></div>
+<div class=reg><span>Mode</span><b id=rmode>-</b></div>
+</div>
+<div id=rwire class=warn></div>
+</div>
+</div>
+<p class=note>Read from the TD4 itself on every clock, so this is what the board did.</p>
+</div>
+
+<div class=card>
+<h2>Clock</h2>
+<div class=row>
+<label>Hz <input id=hz type=number min=1 max=10 value=1 style="width:60px"></label><button onclick="post('clock?hz='+$('hz').value)">Set</button>
+<button onclick="post('clock?hz=1')">1 Hz</button><button onclick="post('clock?hz=10')">10 Hz</button>
+<button id=bpause onclick="post('pause')">Pause</button><button onclick="post('step')">Step</button>
+<button onclick="post('reset')">Reset</button>
+</div>
+<p class=note>Pause holds the clock. Step gives one clock. Reset clears A, B, lamps and goes to row 0.</p>
+</div>
+
+<p class=note><b>Run on board</b> resets the TD4 and plays 16 clocks, then stops. <b>Run long</b> keeps a loop going and stops after 5 minutes. <b>Instant result</b> runs the same program in under a second and lists every step.</p>
+
+<div class=card>
+<h2>E2E test</h2>
+<div class=row><button id=be2e class=main onclick="post('e2e')">Run E2E</button><span class=banner id=e2e>not run</span></div>
+<p class=note>Runs one fixed program of 12 instructions that touches every switch, A, B, the lamps, carry and both jumps. Every clock is checked against what the TD4 should do. Green when all match, red with the first difference. Lamps end on 0110.</p>
+</div>
+
+<div class=card>
+<details><summary><b>Debug</b> &nbsp;wire and lamp tests</summary>
+<div class=row>
+<button id=bled onclick="post('debug?mode=led')">LED test</button>
+<button id=bwalk onclick="post('debug?mode=walk')">LED walk</button>
+<button id=bpin onclick="post('debug?mode=pin')">Pin test</button>
+</div>
+<div class=row><button id=bmanual onclick="post('debug?mode=manual')">Manual DIP</button><span id=manual></span></div>
+<div class=row><button id=blamps onclick="post('debug?mode=lamps')">LED manual</button><span id=lampbtns></span></div>
+<p class=note>LED test: all lamps on, then off. LED walk: 1, 2, 4, 8, all. Pin test pulls one wire low per clock; serial prints SHORT DIPn when two wires touch. Manual DIP sets the 8 wires by hand. LED manual lights the lamps you pick.</p>
+</details>
+</div>
+
+<div class=card>
+<h2>API</h2>
+<p class=note>Other programs can use this TD4 over HTTP.</p>
+<table class=api>
+<tr><td><code>GET /health</code></td><td>Is the TD4 up and answering</td></tr>
+<tr><td><code>GET /busy</code></td><td>Is it running something now</td></tr>
+<tr><td><code>GET /status</code></td><td>Lamps, A, B, PC right now</td></tr>
+<tr><td><code>POST /compute</code></td><td>Send up to 16 rows of 8 switches, get the result back</td></tr>
+</table>
+<pre>curl -X POST http://td4.local/compute -d '[[1,0,1,1,0,1,0,1],[1,1,1,1,0,0,0,1]]'
+-> lamps 0101</pre>
+<p class=note>Full docs for scripts and LLMs: <a href="api" target=_blank>/api</a></p>
+</div>
+
+<p class=note style="margin:24px 0">TD4 is the CPU from the book "CPU no Tsukurikata" by Iku Watanami. Kit and schematics: <a href="https://github.com/wuxx/TD4-4BIT-CPU" target=_blank>github.com/wuxx/TD4-4BIT-CPU</a></p>
+</div>
+<script>
+var $=function(i){return document.getElementById(i);};
+var OPS=['ADD A,','MOV A,B','IN A','MOV A,','MOV B,A','ADD B,','IN B','MOV B,','OUT B','OUT B','OUT ','OUT ','JNC B+','JMP B+','JNC ','JMP '];
+function opName(r){var t=OPS[r>>4],n=r&15,l=t.charAt(t.length-1);if(l==','||l==' '||l=='+')return t+n;return n?t+'+'+n:t;}
+var EX={'LED blink 2 + 2':[0xB3,0xBC,0xF0],'Show 5':[0xB5,0xF1],'Blink 0101 / 1010':[0xB5,0xBA,0xF0],'Counter':[0x01,0x40,0x90,0xF0],
+'Count to 15 and stop':[0x01,0xE3,0xF2,0x40,0x90,0xF0],'E2E program':[0x35,0x0A,0x40,0x51,0xE7,0x99,0xE8,0xBF,0x10,0x06,0x40,0x90,0xFC]};
+var prog=[],st={},lastMan='',lastLamp='';
+function pad(p){var o=[];for(var i=0;i<16;i++)o.push(p[i]||0);return o;}
+function save(){try{localStorage.td4prog=JSON.stringify(prog);}catch(e){}}
+var inMask=0;
+var POS={
+  dip:[
+    [46.86,83.95],[61.31,83.95],[76.58,84.45],[91.38,84.65],
+    [45.97,62.42],[60.90,62.12],[75.90,61.92],[91.25,62.12],
+    [45.77,40.33],[60.84,39.73],[76.53,39.93],[91.65,39.73],
+    [46.25,17.91],[61.51,18.01],[76.32,18.21],[91.19,17.91]
+  ],
+  led:[[16.67,63.04],[18.90,63.15],[20.59,63.45],[22.47,63.35]],
+  inp:[[24.67,65.40],[26.14,65.19],[27.82,65.29],[29.64,65.60]],
+  rst:[4.35,75.72],clk:[4.35,92.61],hz:[27.23,95.60],man:[37.22,95.50]
+};
+function drawProg(){
+  var h='';
+  for(var r=0;r<16;r++){
+    var d=POS.dip[r];
+    h+='<div class=dip id=dip'+r+' style="left:'+d[0]+'%;top:'+d[1]+'%">';
+    h+='<div class=rowlab>'+r+' '+opName(prog[r])+'</div>';
+    for(var bit=0;bit<8;bit++){
+      var on=prog[r]&(1<<bit);
+      h+='<span class="bit '+(bit>=4?'cmd':'dat')+(on?' on':'')+'" data-kind=bit data-r='+r+' data-b='+bit+' style="left:'+((bit+0.5)*12.5)+'%" title="row '+r+' switch '+(bit+1)+'"><i></i></span>';
+    }
+    h+='</div>';
+  }
+  for(var i=0;i<4;i++){
+    var L=POS.led[i];
+    h+='<div class=ledp id=led'+i+' style="left:'+L[0]+'%;top:'+L[1]+'%"></div>';
+  }
+  for(var k=0;k<4;k++){
+    var I=POS.inp[k];
+    h+='<div class="inp'+(inMask&(1<<k)?' on':'')+'" id=inp'+k+' data-kind=inp data-i='+k+' style="left:'+I[0]+'%;top:'+I[1]+'%"><i></i></div>';
+  }
+  h+='<div class=btnp id=rst data-kind=rst title=Reset style="left:'+POS.rst[0]+'%;top:'+POS.rst[1]+'%">RST</div>';
+  h+='<div class=btnp id=clk data-kind=clk title=Clock style="left:'+POS.clk[0]+'%;top:'+POS.clk[1]+'%">CLK</div>';
+  h+='<div class=swx id=hzsw data-kind=hz title="1 Hz / 10 Hz" style="left:'+POS.hz[0]+'%;top:'+POS.hz[1]+'%">1 Hz</div>';
+  h+='<div class=swx id=mansw data-kind=man title="Manual / Normal" style="left:'+POS.man[0]+'%;top:'+POS.man[1]+'%">Normal</div>';
+  $('prog').innerHTML=h; mark(); paintLeds(); paintCtl();
+}
+function paintLeds(){
+  if(st.out===undefined) return;
+  for(var b=0;b<4;b++){var led=$('led'+(3-b)); if(led) led.className='ledp'+((st.out>>b)&1?' on':'');}
+}
+var rstUntil=0;
+function paintCtl(){
+  var hz=$('hzsw'), man=$('mansw'), rst=$('rst');
+  if(hz) hz.textContent=(st.hz>=10?'10 Hz':'1 Hz');
+  if(man){man.textContent=st.paused?'Manual':'Normal'; man.className='swx'+(st.paused?' on':'');}
+  if(rst) rst.className='btnp'+((st.reset||Date.now()<rstUntil)?' on':'');
+}
+$('stage').addEventListener('pointerdown',function(ev){
+  var el=ev.target.closest('[data-kind]');
+  if(!el) return;
+  var k=el.dataset.kind;
+  if(k=='bit') flip(+el.dataset.r, +el.dataset.b);
+  if(k=='inp'){inMask^=1<<(+el.dataset.i); drawProg();}
+  if(k=='rst'){rstUntil=Date.now()+500; paintCtl(); post('reset'); setTimeout(paintCtl,520);}
+  if(k=='clk') post('step');
+  if(k=='hz') post('clock?hz='+(st.hz>=10?1:10));
+  if(k=='man') post('pause');
+});
+function setEx(k){$('ex').value=k;try{localStorage.td4ex=k;}catch(e){}}
+function flip(r,b){prog[r]^=1<<b;save();setEx('custom');drawProg();}
+function example(k){
+  if(!EX[k]){setEx('custom');return;}
+  prog=pad(EX[k]);save();setEx(k);drawProg();
+  var t=k+' is on the switches:\n';
+  EX[k].forEach(function(v,r){t+='  row '+sp(r,2)+'  '+bin(v>>4)+' '+bin(v&15)+'  '+opName(v)+'\n';});
+  $('res').textContent=t+'Press Run on board, or Instant result.';
+}
+function bin(v){var s='';for(var b=3;b>=0;b--)s+=(v>>b)&1;return s;}
+function clearProg(){prog=pad([]);save();setEx('custom');drawProg();}
+function rows(){return JSON.stringify(prog.map(function(v){var a=[];for(var b=7;b>=0;b--)a.push((v>>b)&1);return a;}));}
+function sp(v,n){v=String(v);while(v.length<n)v=' '+v;return v;}
+function compute(){
+  $('res').textContent='Running on the TD4...';
+  fetch('compute',{method:'POST',headers:{'Content-Type':'application/json'},body:rows()}).then(function(r){return r.json();}).then(function(j){
+    if(!j.ok){$('res').textContent='Not run: '+(j.error=='busy'?'the TD4 is busy ('+j.mode+'). Press Stop first.':j.error);return;}
+    var t='Result: lamps '+j.lamps+' (= '+j.out+'),  A = '+j.a+',  B = '+j.b+'\n';
+    t+=j.halted?'The program stopped on row '+j.pc+' after '+j.steps+' steps.\n':'The program was still running after '+j.steps+' steps (it loops), so this is a snapshot.\n';
+    t+=j.match?'Every step matched what the TD4 should do.\n\n':'Step '+j.first_mismatch+' did not match what the TD4 should do.\n\n';
+    t+='step  row  instruction   A   B  lamps\n';
+    j.trace.forEach(function(s,i){t+=sp(i+1,4)+'  '+sp(s.pc,3)+'  '+(s.op+'           ').slice(0,11)+' '+sp(s.a,3)+' '+sp(s.b,3)+'  '+bin(s.out)+'\n';});
+    if(j.trace_truncated)t+='  ... first 64 steps shown\n';
+    $('res').textContent=t;
+  }).catch(function(){$('res').textContent='no answer';});
+}
+function post(u,b){return fetch(u,{method:'POST',headers:{'Content-Type':'application/json'},body:b||''}).then(function(r){return r.json();}).then(function(j){if(j.error)$('res').textContent='Not run: '+j.error;show(j);}).catch(function(){});}
+function mark(){for(var r=0;r<16;r++){var e=$('dip'+r);if(e)e.style.outline=(st.mode=='run'&&st.pc==r)?'2px solid #39ff7a':'';}}
+function cls(id,on){$(id).className=on?'on':'';}
+function show(s){
+  if(!s||s.mode===undefined)return;st=s;
+  paintLeds(); paintCtl();
+  $('rpc').textContent=s.pc;$('ra').textContent=s.a;$('rb').textContent=s.b;$('rout').textContent=s.out;$('rc').textContent=s.q;
+  $('rop').textContent=s.op;$('rrom').textContent=s.rom.slice(0,4)+' '+s.rom.slice(4);$('rsum').textContent=s.sum;$('rmode').textContent=s.mode+(s.halted?' halted':'');
+  $('rwire').textContent=s.wires=='ok'?'':'wires did not follow: '+s.wires;
+  $('hzv').textContent=(s.paused?'PAUSED  ':'')+'CLOCK '+s.hz+' Hz';
+  $('span').textContent='SPAN '+(s.span_ms/1000).toFixed(1)+' s';
+  if(document.activeElement!==$('hz'))$('hz').value=s.hz;
+  cls('bpause',s.paused);$('bpause').textContent=s.paused?'Resume':'Pause';
+  cls('brun',s.mode=='run'&&!s.run_long);cls('blong',s.mode=='run'&&s.run_long);cls('be2e',s.mode=='e2e');
+  var rm=$('runmsg'); if(rm) rm.textContent=s.run_msg||'';cls('bled',s.mode=='led');cls('bwalk',s.mode=='walk');
+  cls('bpin',s.mode=='pin');cls('bmanual',s.mode=='manual');cls('blamps',s.mode=='lamps');
+  var e=$('e2e');e.textContent=s.e2e.msg;e.className='banner '+s.e2e.state;
+  var m='';for(var i=0;i<8;i++){var on=s.mode=='manual'&&s.manual.charAt(i)=='1';m+='<button class="'+(on?'on':'')+'" onclick="post(\'bit?i='+i+'\')">DIP'+(8-i)+(on?' ON':' off')+'</button> ';}
+  if(m!==lastMan){$('manual').innerHTML=m;lastMan=m;}
+  var l='';for(var j=3;j>=0;j--){var o=s.mode=='lamps'&&(s.lamps_debug>>j)&1;l+='<button class="'+(o?'on':'')+'" onclick="post(\'lamp?i='+j+'\')">LED '+(1<<j)+(o?' ON':' off')+'</button> ';}
+  if(l!==lastLamp){$('lampbtns').innerHTML=l;lastLamp=l;}
+  mark();
+}
+var ROWS=[[0,'CLOCK'],[1,'RESET'],[2,'Q'],[3,'CARRY'],[4,'DIP8'],[5,'DIP7'],[6,'DIP6'],[7,'DIP5'],[8,'DIP4'],[9,'DIP3'],[10,'DIP2'],[11,'DIP1'],[15,'SUM8'],[14,'SUM4'],[13,'SUM2'],[12,'SUM1']];
+var COLS=['#39ff7a','#ffcc66','#7af0ff','#ff9a6b','#d6ff6b','#6bffd0','#6bc6ff','#c6a6ff','#ff8ad4','#ffe56b','#9aff6b','#6bffea','#ff6b6b','#ff8f6b','#ffb36b','#ffd76b'];
+function lvl(s,bit){var b=(s>>bit)&1;if(bit==1)b=b?0:1;return b;}
+function drawRow(g,samples,row,bit,d,lh,col){
+  var n=samples.length;
+  function X(i){return Math.round((i/(n-1))*(d-1))+0.5;}
+  function Y(b){return row*lh+(b?10:lh-5);}
+  var prev=lvl(samples[0],bit),y=Y(prev);
+  g.beginPath();g.moveTo(X(0),y);
+  for(var i=1;i<n;i++){var b=lvl(samples[i],bit);if(b===prev)continue;var x=X(i);g.lineTo(x,y);y=Y(b);g.lineTo(x,y);prev=b;}
+  g.lineTo(X(n-1),y);
+  g.lineJoin='round';g.strokeStyle=col;
+  g.globalAlpha=0.18;g.lineWidth=2.5;g.stroke();
+  g.globalAlpha=1;g.lineWidth=1.3;g.stroke();
+}
+function paint(samples){
+  var c=$('crt'),w=c.clientWidth||640;
+  if(Math.abs(c.width-w)>1)c.width=w;
+  if(c.height!=640)c.height=640;
+  var g=c.getContext('2d'),d=c.width,h=c.height,n=samples.length,lh=h/ROWS.length;
+  g.fillStyle='#03140c';g.fillRect(0,0,d,h);
+  g.strokeStyle='#0c3d28';g.lineWidth=1;g.beginPath();
+  for(var y=0;y<=h;y+=lh){g.moveTo(0,y+0.5);g.lineTo(d,y+0.5);}
+  for(var i=0;i<n;i+=20){var x=Math.round((i/(n-1))*(d-1))+0.5;g.moveTo(x,0);g.lineTo(x,h);}
+  g.stroke();
+  if(n<2)return;
+  g.font='11px monospace';
+  for(var r=0;r<ROWS.length;r++){
+    drawRow(g,samples,r,ROWS[r][0],d,lh,COLS[r]);
+    g.fillStyle='rgba(3,20,12,0.82)';g.fillRect(4,r*lh+1,46,12);
+    g.fillStyle=COLS[r];g.fillText(ROWS[r][1],6,r*lh+11);
+  }
+  g.strokeStyle='#8dffb0';g.globalAlpha=0.6;g.beginPath();
+  var mid=Math.round(((n/2)/(n-1))*(d-1))+0.5;g.moveTo(mid,0);g.lineTo(mid,h);g.stroke();
+  g.globalAlpha=1;
+  var last=samples[n-1]||0,sum=(last>>12)&15;
+  function tag(r,t,col){g.fillStyle='rgba(3,20,12,0.85)';g.fillRect(d-62,r*lh+1,58,12);g.fillStyle=col;g.fillText(t,d-60,r*lh+11);}
+  tag(2,'Q '+((last>>2)&1),COLS[2]);tag(3,'C '+((last>>3)&1),COLS[3]);tag(12,'SUM '+sum,COLS[12]);
+}
+var tbusy=false,lastSeq=-1,sbusy=false;
+function take(t){
+  var p=t.split(','),seq=Number(p[0]),pos=Number(p[1]),raw=[],s=[];
+  if(seq<=lastSeq)return;
+  for(var i=2;i<p.length;i++)if(p[i]!=='')raw.push(parseInt(p[i],16));
+  if(raw.length<2)return;
+  lastSeq=seq;
+  for(var k=0;k<raw.length;k++)s.push(raw[(pos+k)%raw.length]);
+  paint(s);
+}
+function tick(){if(tbusy)return;tbusy=true;fetch('trace').then(function(r){return r.text();}).then(function(t){tbusy=false;take(t);}).catch(function(){tbusy=false;});}
+function poll(){if(sbusy)return;sbusy=true;fetch('status').then(function(r){return r.json();}).then(function(j){sbusy=false;show(j);}).catch(function(){sbusy=false;});}
+Object.keys(EX).forEach(function(k){var o=document.createElement('option');o.value=k;o.textContent=k;$('ex').appendChild(o);});
+var ex0='custom';
+try{var p=JSON.parse(localStorage.td4prog);if(p&&p.length==16)prog=p;if(localStorage.td4ex)ex0=localStorage.td4ex;}catch(e){}
+if(prog.length!=16){prog=pad(EX['LED blink 2 + 2']);ex0='LED blink 2 + 2';}
+$('ex').value=EX[ex0]?ex0:'custom';
+drawProg();tick();poll();setInterval(tick,200);setInterval(poll,300);
+</script></body></html>
