@@ -1,8 +1,19 @@
 # TD4 with ESP32
 
+Probably the most stupid cloud in this world :(
+
+Inspired by the most stupid compiler:
+
+```
+/* td4 assembly compiler */
+/* may be the most stupid compiler in this world :( */
+```
+
+That compiler is in the kit: https://github.com/wuxx/TD4-4BIT-CPU/blob/master/software/td4as.c
+
 Soldered TD4 4-bit CPU. The ESP32 replaces the program ROM, drives clock and reset, and serves the page.
 
-Live board: https://chater.singularis.work/td4/
+Live board, the most stupid cloud: https://chater.singularis.work/td4/
 
 Kit: https://github.com/wuxx/TD4-4BIT-CPU
 
