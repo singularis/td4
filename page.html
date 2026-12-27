@@ -1,10 +1,17 @@
 <!DOCTYPE html><html><head><meta charset=utf-8>
 <meta name=viewport content='width=device-width'><title>TD4 computer</title>
 <style>
-body{margin:0;background:#101311;color:#cfe3d6;font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+body{margin:0;background:#0c1210;color:#e7f6ec;font:15px/1.55 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
 code,.mono,pre,canvas,.regs b{font-family:ui-monospace,Menlo,Consolas,monospace}
 .wrap{max-width:980px;margin:0 auto;padding:16px}
 .topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.cloud{margin:10px 0 0;color:#f7fff9;font-size:18px;font-weight:700;letter-spacing:.1px}
+.gh{margin:10px 0 0;border:1px solid #30363d;border-radius:8px;overflow:hidden;background:#0d1117}
+.ghhd{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:7px 12px;background:#161b22;border-bottom:1px solid #30363d;color:#c9d1d9;font:12px ui-monospace,Menlo,Consolas,monospace}
+.ghhd a{color:#58a6ff;text-decoration:none}
+.gh pre{margin:0;border:0;border-radius:0;background:#0d1117;color:#8b949e;padding:12px;font-size:13px;line-height:1.55}
+.links{display:flex;gap:14px;flex-wrap:wrap;margin-top:8px;font-size:14px}
+.links a{color:#7af0ff}
 .stage{position:relative;width:100%;margin-top:12px;user-select:none;touch-action:none}
 .stage img{width:100%;height:auto;display:block;border-radius:6px}
 #prog{position:absolute;left:0;top:0;width:100%;height:100%}
@@ -26,23 +33,23 @@ code,.mono,pre,canvas,.regs b{font-family:ui-monospace,Menlo,Consolas,monospace}
 .swx{position:absolute;width:8.4%;height:5.4%;transform:translate(-50%,-50%);cursor:pointer;border-radius:3px;background:rgba(0,0,0,.35);border:2px solid #ffe08a;color:#ffe08a;font:700 12px ui-monospace,monospace;display:flex;align-items:center;justify-content:center}
 .swx.on{background:rgba(57,255,122,.35);border-color:#39ff7a;color:#39ff7a}
 .rowlab{position:absolute;left:50%;top:0;transform:translate(-50%,-115%);font:700 15px ui-monospace,monospace;color:#ffe08a;text-shadow:0 0 3px #000,0 0 6px #000;pointer-events:none;white-space:nowrap}
-a.about{display:inline-block;background:#141c17;color:#e0f7e8;border:1px solid #2e6b45;border-radius:6px;padding:6px 12px;text-decoration:none}
-.card{background:#0b0f0c;border:1px solid #26382c;border-radius:10px;padding:14px 18px;margin-top:16px}
-h2{font-size:16px;color:#e8fff0;margin:0 0 4px;font-weight:600}
-.note{font-size:13.5px;color:#9fbfab;margin:4px 0 0}
+a.about{display:inline-block;background:#173024;color:#f2fff6;border:1px solid #3d8f5c;border-radius:6px;padding:6px 12px;text-decoration:none}
+.card{background:#101814;border:1px solid #2d4638;border-radius:10px;padding:14px 18px;margin-top:16px}
+h2{font-size:16px;color:#f3fff7;margin:0 0 4px;font-weight:600}
+.note{font-size:13.5px;color:#c5e0cf;margin:4px 0 0}
 .bezel{background:#070807;border:1px solid #243328;border-radius:10px;padding:12px;box-shadow:0 0 0 6px #161616,inset 0 0 30px #000}
 .top{display:flex;justify-content:space-between;font:13px ui-monospace,monospace;letter-spacing:1px;color:#7dcea0;margin:0 4px 8px}
 canvas{width:100%;height:640px;background:#03140c;border-radius:4px;display:block}
 .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:12px}
-button,input,select{background:#141c17;color:#e0f7e8;border:1px solid #2e6b45;border-radius:6px;padding:8px 13px;font:inherit;cursor:pointer}
-button:hover{border-color:#4fbf7a}
+button,input,select{background:#173024;color:#f2fff6;border:1px solid #3d8f5c;border-radius:6px;padding:8px 13px;font:inherit;cursor:pointer}
+button:hover{border-color:#6ddea0}
 button.main{border-color:#39ff7a;color:#39ff7a;font-weight:600}
 button.on{background:#39ff7a;color:#04140c;border-color:#39ff7a}
 .board{display:flex;gap:30px;align-items:center;flex-wrap:wrap}
 .regs{display:flex;gap:8px;flex-wrap:wrap}
 .reg{background:#070807;border:1px solid #1e2c23;border-radius:6px;padding:4px 12px;min-width:44px}
-.reg span{display:block;font-size:11px;color:#7f9f8b;text-transform:uppercase;letter-spacing:1px}
-.reg b{font-size:18px;color:#e8fff0}
+.reg span{display:block;font-size:11px;color:#b7d4c2;text-transform:uppercase;letter-spacing:1px}
+.reg b{font-size:18px;color:#f4fff8}
 .banner{padding:8px 14px;border-radius:6px;background:#1b1f1c;color:#9fbfab}
 .banner.pass{background:#0f5d2a;color:#e8fff0}
 .banner.fail{background:#7a1414;color:#ffe0e0}
@@ -54,9 +61,13 @@ a{color:#7af0ff}
 .warn{color:#ff9a6b}
 </style></head><body><div class=wrap>
 <div class=topbar><b>TD4 computer</b><a class=about href="about">About this build</a></div>
-<p class=note>Probably the most stupid cloud in this world :(<br>
-Inspired by the most stupid compiler: <code>/* td4 assembly compiler */</code> <code>/* may be the most stupid compiler in this world :( */</code><br>
-<a href="https://github.com/wuxx/TD4-4BIT-CPU/blob/master/software/td4as.c" target=_blank>github.com/wuxx/TD4-4BIT-CPU/blob/master/software/td4as.c</a></p>
+<p class=cloud>Probably the most stupid cloud in this world :(</p>
+<div class=gh>
+<div class=ghhd><span>td4as.c</span><a href="https://github.com/wuxx/TD4-4BIT-CPU/blob/master/software/td4as.c" target=_blank>wuxx/TD4-4BIT-CPU</a></div>
+<pre>/* td4 assembly compiler */
+/* may be the most stupid compiler in this world :( */</pre>
+</div>
+<p class=links><a href="https://github.com/wuxx/TD4-4BIT-CPU" target=_blank>His GitHub</a><a href="https://github.com/singularis/td4" target=_blank>My GitHub</a></p>
 
 <div class=card>
 <h2>Board</h2>

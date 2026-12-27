@@ -1,24 +1,32 @@
 <!DOCTYPE html><html><head><meta charset=utf-8>
 <meta name=viewport content='width=device-width'><title>About this TD4</title>
 <style>
-body{margin:0;background:#101311;color:#cfe3d6;font:16px/1.55 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+body{margin:0;background:#0c1210;color:#e7f6ec;font:16px/1.55 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
 .wrap{max-width:760px;margin:0 auto;padding:16px}
 a{color:#7af0ff}
-h1{font-size:22px;color:#e8fff0;margin:8px 0}
-h2{font-size:17px;color:#e8fff0;margin:22px 0 6px}
+h1{font-size:22px;color:#f3fff7;margin:8px 0}
+h2{font-size:17px;color:#f3fff7;margin:22px 0 6px}
 p{margin:8px 0}
-.note{color:#9fbfab;font-size:14px}
-.ph{height:180px;border:1px dashed #2e6b45;border-radius:8px;background:#0b0f0c;color:#7f9f8b;display:flex;align-items:center;justify-content:center;margin:10px 0;text-align:center;padding:12px}
+.note{color:#c5e0cf;font-size:14px}
+.cloud{color:#f7fff9;font-size:18px;font-weight:700}
+.gh{margin:10px 0;border:1px solid #30363d;border-radius:8px;overflow:hidden;background:#0d1117}
+.ghhd{display:flex;justify-content:space-between;gap:10px;padding:7px 12px;background:#161b22;border-bottom:1px solid #30363d;color:#c9d1d9;font:12px ui-monospace,Menlo,Consolas,monospace}
+.ghhd a{color:#58a6ff;text-decoration:none}
+.gh pre{margin:0;background:#0d1117;color:#8b949e;padding:12px;font:13px/1.55 ui-monospace,Menlo,Consolas,monospace;white-space:pre-wrap}
+.links{display:flex;gap:14px;flex-wrap:wrap}
+.ph{height:180px;border:1px dashed #3d8f5c;border-radius:8px;background:#101814;color:#b7d4c2;display:flex;align-items:center;justify-content:center;margin:10px 0;text-align:center;padding:12px}
 .topbar{display:flex;justify-content:space-between;align-items:center}
-a.back{display:inline-block;background:#141c17;color:#e0f7e8;border:1px solid #2e6b45;border-radius:6px;padding:6px 12px;text-decoration:none}
+a.back{display:inline-block;background:#173024;color:#f2fff6;border:1px solid #3d8f5c;border-radius:6px;padding:6px 12px;text-decoration:none}
 </style></head><body><div class=wrap>
 <div class=topbar><b>TD4 computer</b><a class=back href="./">Back to the board</a></div>
 <h1>About this build</h1>
-<p>Probably the most stupid cloud in this world :(</p>
-<p>Inspired by the most stupid compiler:<br>
-<code>/* td4 assembly compiler */</code><br>
-<code>/* may be the most stupid compiler in this world :( */</code><br>
-<a href="https://github.com/wuxx/TD4-4BIT-CPU/blob/master/software/td4as.c" target=_blank>github.com/wuxx/TD4-4BIT-CPU/blob/master/software/td4as.c</a></p>
+<p class=cloud>Probably the most stupid cloud in this world :(</p>
+<div class=gh>
+<div class=ghhd><span>td4as.c</span><a href="https://github.com/wuxx/TD4-4BIT-CPU/blob/master/software/td4as.c" target=_blank>wuxx/TD4-4BIT-CPU</a></div>
+<pre>/* td4 assembly compiler */
+/* may be the most stupid compiler in this world :( */</pre>
+</div>
+<p class=links><a href="https://github.com/wuxx/TD4-4BIT-CPU" target=_blank>His GitHub</a><a href="https://github.com/singularis/td4" target=_blank>My GitHub</a></p>
 <p>This is a real 4-bit computer, not a drawing of one. The board is the TD4 kit from the book. Sixteen rows of eight switches hold the program. Four lamps show the answer. A clock steps the chips, and the next row runs.</p>
 <p>I soldered the kit, then put an ESP32 next to it. The ESP takes the place of those program switches. It sets the eight wires for the row that is running, gives the clock, and can reset the CPU. The TD4 runs on 5 V and the ESP on 3.3 V, so every wire goes through a small level shifter. One USB cable goes into the TD4. The TD4 5 V pin feeds the ESP.</p>
 <p>The page talks to that ESP. You set the program on the picture of the board, press Run, and the real chips do the work. The lamps on the picture follow the lamps on the board. The scope under the picture is the wires the ESP can see: clock, reset, carry, the eight program bits, and the adder sum.</p>

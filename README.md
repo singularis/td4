@@ -11,6 +11,10 @@ Inspired by the most stupid compiler:
 
 That compiler is in the kit: https://github.com/wuxx/TD4-4BIT-CPU/blob/master/software/td4as.c
 
+His GitHub: https://github.com/wuxx/TD4-4BIT-CPU
+
+My GitHub: https://github.com/singularis/td4
+
 Soldered TD4 4-bit CPU. The ESP32 replaces the program ROM, drives clock and reset, and serves the page.
 
 Live board, the most stupid cloud: https://chater.singularis.work/td4/
