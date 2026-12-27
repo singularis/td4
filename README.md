@@ -2,14 +2,12 @@
 
 Probably the most stupid cloud in this world :(
 
-Inspired by the most stupid compiler:
+Inspired by td4as.c [wuxx/TD4-4BIT-CPU](https://github.com/wuxx/TD4-4BIT-CPU/blob/master/software/td4as.c)
 
 ```
 /* td4 assembly compiler */
 /* may be the most stupid compiler in this world :( */
 ```
-
-That compiler is in the kit: https://github.com/wuxx/TD4-4BIT-CPU/blob/master/software/td4as.c
 
 His GitHub: https://github.com/wuxx/TD4-4BIT-CPU
 
